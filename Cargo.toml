@@ -1,0 +1,36 @@
+[package]
+name = "space-manager"
+version = "0.1.0"
+edition = "2024"
+description = "Lightweight Windows disk space manager"
+
+[lib]
+name = "space_manager"
+path = "src/lib.rs"
+
+[[bin]]
+name = "space-manager"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38.0", default-features = false, features = ["glow"] }
+egui_extras = { version = "0.38.0", default-features = false }
+rayon = "1.12.0"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Linux builds are for development only; they need a bundled font and a display backend.
+[target."cfg(not(windows))".dependencies]
+eframe = { version = "0.38.0", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+
+[target."cfg(windows)".dependencies]
+raw-window-handle = "0.6"
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_Console", "Win32_System_Environment", "Win32_System_Registry", "Win32_System_RestartManager", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
